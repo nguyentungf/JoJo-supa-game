@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <g font-family="Yu Gothic,Noto Sans JP,sans-serif" font-size="78" font-weight="900" stroke-linejoin="round" paint-order="stroke fill">
+    <text x="33" y="204" transform="rotate(-12 65 163)" fill="#0D0A14" stroke="#0D0A14" stroke-width="17">ド</text>
+    <text x="28" y="198" transform="rotate(-12 65 163)" fill="#E53935" stroke="#FFD600" stroke-width="10">ド</text>
+    <text x="95" y="152" transform="rotate(-15 127 111)" fill="#0D0A14" stroke="#0D0A14" stroke-width="17">ド</text>
+    <text x="90" y="146" transform="rotate(-15 127 111)" fill="#E53935" stroke="#FFD600" stroke-width="10">ド</text>
+    <text x="156" y="100" transform="rotate(-18 188 59)" fill="#0D0A14" stroke="#0D0A14" stroke-width="17">ド</text>
+    <text x="151" y="94" transform="rotate(-18 188 59)" fill="#E53935" stroke="#FFD600" stroke-width="10">ド</text>
+  </g>
+</svg>

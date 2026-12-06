@@ -1,0 +1,418 @@
+{
+  "sampleRate": 48000,
+  "bitDepth": 16,
+  "headSilenceThresholdDb": -48.0,
+  "maxHeadSilenceMs": 0.5,
+  "bgmTargetLufs": -14.0,
+  "bgmTruePeakDb": -1.5,
+  "sfxRecipes": [
+    {
+      "id": "whoosh_light",
+      "output": "sounds/sfx/combat/whoosh_light.wav",
+      "sourceGlob": "sounds/_raw_sources/whoosh/light*.*",
+      "channels": 1,
+      "peakDb": -4.5,
+      "maxDurationMs": 180,
+      "layers": []
+    },
+    {
+      "id": "whoosh_medium",
+      "output": "sounds/sfx/combat/whoosh_medium.wav",
+      "sourceGlob": "sounds/_raw_sources/whoosh/medium*.*",
+      "channels": 1,
+      "peakDb": -3.5,
+      "maxDurationMs": 260,
+      "layers": []
+    },
+    {
+      "id": "whoosh_heavy",
+      "output": "sounds/sfx/combat/whoosh_heavy.wav",
+      "sourceGlob": "sounds/_raw_sources/whoosh/heavy*.*",
+      "channels": 2,
+      "peakDb": -2.5,
+      "maxDurationMs": 380,
+      "layers": [
+        { "type": "sub_punch", "startHz": 95, "endHz": 40, "durationMs": 160, "gain": 0.25 }
+      ]
+    },
+    {
+      "id": "hit_light",
+      "output": "sounds/sfx/combat/hit_light.wav",
+      "sourceGlob": "sounds/_raw_sources/hits/light*.*",
+      "channels": 1,
+      "peakDb": -2.5,
+      "maxDurationMs": 170,
+      "layers": [
+        { "type": "arcade_saturate", "drive": 1.4 }
+      ]
+    },
+    {
+      "id": "hit_medium",
+      "output": "sounds/sfx/combat/hit_medium.wav",
+      "sourceGlob": "sounds/_raw_sources/hits/medium*.*",
+      "channels": 1,
+      "peakDb": -2.0,
+      "maxDurationMs": 240,
+      "layers": [
+        { "type": "sub_punch", "startHz": 110, "endHz": 50, "durationMs": 110, "gain": 0.35 },
+        { "type": "arcade_saturate", "drive": 1.7 }
+      ]
+    },
+    {
+      "id": "hit_heavy",
+      "output": "sounds/sfx/combat/hit_heavy.wav",
+      "sourceGlob": "sounds/_raw_sources/hits/heavy*.*",
+      "channels": 2,
+      "peakDb": -1.5,
+      "maxDurationMs": 400,
+      "layers": [
+        { "type": "sub_punch", "startHz": 125, "endHz": 42, "durationMs": 180, "gain": 0.55 },
+        { "type": "arcade_saturate", "drive": 2.1 },
+        { "type": "short_room", "wet": 0.16, "decayMs": 140 }
+      ]
+    },
+    {
+      "id": "hit_counter",
+      "output": "sounds/sfx/combat/hit_counter.wav",
+      "sourceGlob": "sounds/_raw_sources/hits/counter*.*",
+      "fallbackSourceGlob": "sounds/_raw_sources/hits/heavy*.*",
+      "channels": 2,
+      "peakDb": -1.5,
+      "maxDurationMs": 460,
+      "layers": [
+        { "type": "sub_punch", "startHz": 135, "endHz": 40, "durationMs": 200, "gain": 0.6 },
+        { "type": "metallic_clang", "carrierHz": 1780, "modHz": 530, "durationMs": 240, "gain": 0.32 },
+        { "type": "arcade_saturate", "drive": 2.2 }
+      ]
+    },
+    {
+      "id": "block_guard",
+      "output": "sounds/sfx/combat/block_guard.wav",
+      "sourceGlob": "sounds/_raw_sources/block/guard*.*",
+      "channels": 1,
+      "peakDb": -2.5,
+      "maxDurationMs": 200,
+      "layers": [
+        { "type": "lowpass", "cutoffHz": 4800 }
+      ]
+    },
+    {
+      "id": "guard_crush",
+      "output": "sounds/sfx/combat/guard_crush.wav",
+      "sourceGlob": "sounds/_raw_sources/glass/guard_crush*.*",
+      "channels": 2,
+      "peakDb": -1.5,
+      "maxDurationMs": 620,
+      "layers": [
+        { "type": "sub_punch", "startHz": 100, "endHz": 36, "durationMs": 260, "gain": 0.55 },
+        { "type": "short_room", "wet": 0.22, "decayMs": 220 }
+      ]
+    },
+    {
+      "id": "stand_summon",
+      "output": "sounds/sfx/combat/stand_summon.wav",
+      "sourceGlob": "sounds/_raw_sources/energy/stand_summon*.*",
+      "channels": 2,
+      "peakDb": -2.0,
+      "maxDurationMs": 480,
+      "layers": [
+        { "type": "sub_punch", "startHz": 60, "endHz": 110, "durationMs": 220, "gain": 0.35 },
+        { "type": "short_room", "wet": 0.2, "decayMs": 180 }
+      ]
+    },
+    {
+      "id": "stand_crash",
+      "output": "sounds/sfx/combat/stand_crash.wav",
+      "sourceGlob": "sounds/_raw_sources/glass/stand_crash*.*",
+      "fallbackSourceGlob": "sounds/_raw_sources/glass/guard_crush*.*",
+      "channels": 2,
+      "peakDb": -1.5,
+      "maxDurationMs": 650,
+      "layers": [
+        { "type": "sub_punch", "startHz": 140, "endHz": 32, "durationMs": 300, "gain": 0.6 },
+        { "type": "hamon_crackle", "density": 0.45, "durationMs": 280, "gain": 0.28 },
+        { "type": "short_room", "wet": 0.25, "decayMs": 240 }
+      ]
+    },
+    {
+      "id": "throw_grab",
+      "output": "sounds/sfx/combat/throw_grab.wav",
+      "sourceGlob": "sounds/_raw_sources/hits/grab*.*",
+      "channels": 1,
+      "peakDb": -3.0,
+      "maxDurationMs": 180,
+      "layers": []
+    },
+    {
+      "id": "throw_tech",
+      "output": "sounds/sfx/combat/throw_tech.wav",
+      "sourceGlob": "sounds/_raw_sources/block/tech*.*",
+      "channels": 2,
+      "peakDb": -2.0,
+      "maxDurationMs": 320,
+      "layers": [
+        { "type": "metallic_clang", "carrierHz": 2100, "modHz": 680, "durationMs": 180, "gain": 0.35 }
+      ]
+    },
+    {
+      "id": "dash_step",
+      "output": "sounds/sfx/combat/dash_step.wav",
+      "sourceGlob": "sounds/_raw_sources/whoosh/dash*.*",
+      "channels": 1,
+      "peakDb": -4.0,
+      "maxDurationMs": 190,
+      "layers": []
+    },
+    {
+      "id": "body_slam",
+      "output": "sounds/sfx/combat/body_slam.wav",
+      "sourceGlob": "sounds/_raw_sources/hits/slam*.*",
+      "channels": 2,
+      "peakDb": -2.0,
+      "maxDurationMs": 380,
+      "layers": [
+        { "type": "sub_punch", "startHz": 90, "endHz": 38, "durationMs": 220, "gain": 0.6 }
+      ]
+    },
+    {
+      "id": "hamon_breathe",
+      "output": "sounds/sfx/combat/hamon_breathe.wav",
+      "sourceGlob": "sounds/_raw_sources/fire/hamon_breathe*.*",
+      "channels": 1,
+      "peakDb": -3.0,
+      "maxDurationMs": 650,
+      "layers": [
+        { "type": "hamon_crackle", "density": 0.25, "durationMs": 450, "gain": 0.22 }
+      ]
+    },
+    {
+      "id": "hamon_zap",
+      "output": "sounds/sfx/combat/hamon_zap.wav",
+      "sourceGlob": "sounds/_raw_sources/energy/hamon_zap*.*",
+      "channels": 1,
+      "peakDb": -2.5,
+      "maxDurationMs": 240,
+      "layers": [
+        { "type": "hamon_crackle", "density": 0.55, "durationMs": 180, "gain": 0.4 },
+        { "type": "arcade_saturate", "drive": 1.6 }
+      ]
+    },
+    {
+      "id": "zoom_punch_crack",
+      "output": "sounds/sfx/combat/zoom_punch_crack.wav",
+      "sourceGlob": "sounds/_raw_sources/hits/crack*.*",
+      "channels": 1,
+      "peakDb": -1.8,
+      "maxDurationMs": 310,
+      "layers": [
+        { "type": "arcade_saturate", "drive": 1.9 }
+      ]
+    },
+    {
+      "id": "flame_roar",
+      "output": "sounds/sfx/combat/flame_roar.wav",
+      "sourceGlob": "sounds/_raw_sources/fire/flame_roar*.*",
+      "channels": 2,
+      "peakDb": -2.0,
+      "maxDurationMs": 500,
+      "layers": [
+        { "type": "sub_punch", "startHz": 110, "endHz": 45, "durationMs": 220, "gain": 0.35 },
+        { "type": "arcade_saturate", "drive": 1.5 }
+      ]
+    },
+    {
+      "id": "freeze_snap",
+      "output": "sounds/sfx/combat/freeze_snap.wav",
+      "sourceGlob": "sounds/_raw_sources/ice/freeze_snap*.*",
+      "channels": 2,
+      "peakDb": -2.0,
+      "maxDurationMs": 360,
+      "layers": [
+        { "type": "ice_shimmer", "baseHz": 3600, "durationMs": 240, "gain": 0.32 }
+      ]
+    },
+    {
+      "id": "ice_shatter",
+      "output": "sounds/sfx/combat/ice_shatter.wav",
+      "sourceGlob": "sounds/_raw_sources/ice/ice_shatter*.*",
+      "channels": 2,
+      "peakDb": -1.5,
+      "maxDurationMs": 520,
+      "layers": [
+        { "type": "sub_punch", "startHz": 115, "endHz": 40, "durationMs": 190, "gain": 0.45 },
+        { "type": "ice_shimmer", "baseHz": 4200, "durationMs": 300, "gain": 0.25 }
+      ]
+    },
+    {
+      "id": "beam_pierce",
+      "output": "sounds/sfx/combat/beam_pierce.wav",
+      "sourceGlob": "sounds/_raw_sources/energy/beam_pierce*.*",
+      "channels": 2,
+      "peakDb": -2.0,
+      "maxDurationMs": 450,
+      "layers": [
+        { "type": "arcade_saturate", "drive": 1.8 }
+      ]
+    },
+    {
+      "id": "blood_drain",
+      "output": "sounds/sfx/combat/blood_drain.wav",
+      "sourceGlob": "sounds/_raw_sources/blood/blood_drain*.*",
+      "channels": 1,
+      "peakDb": -2.2,
+      "maxDurationMs": 550,
+      "layers": [
+        { "type": "sub_punch", "startHz": 75, "endHz": 42, "durationMs": 280, "gain": 0.35 }
+      ]
+    },
+    {
+      "id": "knife_throw",
+      "output": "sounds/sfx/combat/knife_throw.wav",
+      "sourceGlob": "sounds/_raw_sources/knives/knife_throw*.*",
+      "channels": 1,
+      "peakDb": -3.0,
+      "maxDurationMs": 190,
+      "layers": [
+        { "type": "metallic_clang", "carrierHz": 5800, "modHz": 1400, "durationMs": 45, "gain": 0.2 }
+      ]
+    },
+    {
+      "id": "super_freeze_boom",
+      "output": "sounds/sfx/system/super_freeze_boom.wav",
+      "sourceGlob": "sounds/_raw_sources/system/super_freeze_boom*.*",
+      "channels": 2,
+      "peakDb": -1.6,
+      "maxDurationMs": 750,
+      "layers": [
+        { "type": "sub_punch", "startHz": 85, "endHz": 28, "durationMs": 420, "gain": 0.65 },
+        { "type": "short_room", "wet": 0.28, "decayMs": 300 }
+      ]
+    },
+    {
+      "id": "ko_echo",
+      "output": "sounds/sfx/system/ko_echo.wav",
+      "sourceGlob": "sounds/_raw_sources/system/ko_echo*.*",
+      "channels": 2,
+      "peakDb": -1.8,
+      "maxDurationMs": 1400,
+      "layers": [
+        { "type": "sub_punch", "startHz": 105, "endHz": 32, "durationMs": 380, "gain": 0.6 },
+        { "type": "short_room", "wet": 0.42, "decayMs": 750 }
+      ]
+    },
+    {
+      "id": "ui_hover",
+      "output": "sounds/sfx/system/ui_hover.wav",
+      "sourceGlob": "sounds/_raw_sources/ui/ui_hover*.*",
+      "channels": 1,
+      "peakDb": -9.0,
+      "maxDurationMs": 65,
+      "layers": []
+    },
+    {
+      "id": "ui_confirm",
+      "output": "sounds/sfx/system/ui_confirm.wav",
+      "sourceGlob": "sounds/_raw_sources/ui/ui_confirm*.*",
+      "channels": 1,
+      "peakDb": -4.0,
+      "maxDurationMs": 240,
+      "layers": []
+    },
+    {
+      "id": "ui_cancel",
+      "output": "sounds/sfx/system/ui_cancel.wav",
+      "sourceGlob": "sounds/_raw_sources/ui/ui_cancel*.*",
+      "channels": 1,
+      "peakDb": -5.0,
+      "maxDurationMs": 180,
+      "layers": []
+    },
+    {
+      "id": "ui_char_lock",
+      "output": "sounds/sfx/system/ui_char_lock.wav",
+      "sourceGlob": "sounds/_raw_sources/ui/ui_char_lock*.*",
+      "channels": 2,
+      "peakDb": -2.0,
+      "maxDurationMs": 450,
+      "layers": [
+        { "type": "sub_punch", "startHz": 110, "endHz": 40, "durationMs": 180, "gain": 0.45 }
+      ]
+    },
+    {
+      "id": "ui_mode_toggle",
+      "output": "sounds/sfx/system/ui_mode_toggle.wav",
+      "sourceGlob": "sounds/_raw_sources/ui/ui_mode_toggle*.*",
+      "channels": 1,
+      "peakDb": -4.0,
+      "maxDurationMs": 110,
+      "layers": []
+    },
+    {
+      "id": "ui_vs_slam",
+      "output": "sounds/sfx/system/ui_vs_slam.wav",
+      "sourceGlob": "sounds/_raw_sources/ui/ui_vs_slam*.*",
+      "channels": 2,
+      "peakDb": -1.8,
+      "maxDurationMs": 850,
+      "layers": [
+        { "type": "sub_punch", "startHz": 95, "endHz": 34, "durationMs": 320, "gain": 0.6 },
+        { "type": "short_room", "wet": 0.25, "decayMs": 300 }
+      ]
+    },
+    {
+      "id": "ui_super_bar_ready",
+      "output": "sounds/sfx/system/ui_super_bar_ready.wav",
+      "sourceGlob": "sounds/_raw_sources/ui/ui_super_bar_ready*.*",
+      "channels": 2,
+      "peakDb": -3.0,
+      "maxDurationMs": 320,
+      "layers": []
+    },
+    {
+      "id": "ui_stand_unlock",
+      "output": "sounds/sfx/system/ui_stand_unlock.wav",
+      "sourceGlob": "sounds/_raw_sources/ui/ui_stand_unlock*.*",
+      "channels": 2,
+      "peakDb": -4.0,
+      "maxDurationMs": 360,
+      "layers": []
+    },
+    {
+      "id": "ui_training_reset",
+      "output": "sounds/sfx/system/ui_training_reset.wav",
+      "sourceGlob": "sounds/_raw_sources/ui/ui_training_reset*.*",
+      "channels": 1,
+      "peakDb": -5.0,
+      "maxDurationMs": 115,
+      "layers": []
+    },
+    {
+      "id": "ui_drawer_toggle",
+      "output": "sounds/sfx/system/ui_drawer_toggle.wav",
+      "sourceGlob": "sounds/_raw_sources/ui/ui_drawer_toggle*.*",
+      "channels": 1,
+      "peakDb": -6.0,
+      "maxDurationMs": 150,
+      "layers": []
+    },
+    {
+      "id": "retired_sting",
+      "output": "sounds/sfx/system/retired_sting.wav",
+      "sourceGlob": "sounds/_raw_sources/system/retired_sting*.*",
+      "channels": 2,
+      "peakDb": -2.0,
+      "maxDurationMs": 1400,
+      "layers": [
+        { "type": "short_room", "wet": 0.3, "decayMs": 550 }
+      ]
+    }
+  ],
+  "bgmTracks": [
+    { "id": "bgm_menu", "sourceGlob": "sounds/_raw_sources/bgm/bgm_menu*.*", "output": "sounds/background/bgm_menu.ogg" },
+    { "id": "bgm_char_select", "sourceGlob": "sounds/_raw_sources/bgm/bgm_char_select*.*", "output": "sounds/background/bgm_char_select.ogg" },
+    { "id": "bgm_joestar_mansion", "sourceGlob": "sounds/_raw_sources/bgm/bgm_joestar_mansion*.*", "output": "sounds/background/bgm_joestar_mansion.ogg" },
+    { "id": "bgm_windknights_lot", "sourceGlob": "sounds/_raw_sources/bgm/bgm_windknights_lot*.*", "output": "sounds/background/bgm_windknights_lot.ogg" },
+    { "id": "bgm_boss_dio", "sourceGlob": "sounds/_raw_sources/bgm/bgm_boss_dio*.*", "output": "sounds/background/bgm_boss_dio.ogg" },
+    { "id": "bgm_victory", "sourceGlob": "sounds/_raw_sources/bgm/bgm_victory*.*", "output": "sounds/background/bgm_victory.ogg" }
+  ]
+}

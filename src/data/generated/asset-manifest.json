@@ -1,0 +1,385 @@
+{
+  "generatedAt": "2026-12-06T02:19:36.380Z",
+  "characters": {
+    "dio": {
+      "2H": [
+        "/assets/character/dio/2H/01.png",
+        "/assets/character/dio/2H/02.png",
+        "/assets/character/dio/2H/03.png",
+        "/assets/character/dio/2H/04.png",
+        "/assets/character/dio/2H/05.png",
+        "/assets/character/dio/2H/06.png"
+      ],
+      "5H": [
+        "/assets/character/dio/5H/01.png",
+        "/assets/character/dio/5H/02.png",
+        "/assets/character/dio/5H/03.png",
+        "/assets/character/dio/5H/04.png",
+        "/assets/character/dio/5H/05.png",
+        "/assets/character/dio/5H/06.png"
+      ],
+      "5L": [
+        "/assets/character/dio/5L/01.png",
+        "/assets/character/dio/5L/02.png",
+        "/assets/character/dio/5L/03.png",
+        "/assets/character/dio/5L/04.png"
+      ],
+      "5M": [
+        "/assets/character/dio/5M/01.png",
+        "/assets/character/dio/5M/02.png",
+        "/assets/character/dio/5M/03.png",
+        "/assets/character/dio/5M/04.png",
+        "/assets/character/dio/5M/05.png"
+      ],
+      "block_high": [
+        "/assets/character/dio/block_high/01.png",
+        "/assets/character/dio/block_high/02.png"
+      ],
+      "crouch": [
+        "/assets/character/dio/crouch/01.png",
+        "/assets/character/dio/crouch/02.png",
+        "/assets/character/dio/crouch/03.png"
+      ],
+      "hitstun": [
+        "/assets/character/dio/hitstun/01.png",
+        "/assets/character/dio/hitstun/02.png",
+        "/assets/character/dio/hitstun/03.png"
+      ],
+      "hitstun_air": [
+        "/assets/character/dio/hitstun_air/01.png",
+        "/assets/character/dio/hitstun_air/02.png",
+        "/assets/character/dio/hitstun_air/03.png"
+      ],
+      "idle": [
+        "/assets/character/dio/idle/01.png",
+        "/assets/character/dio/idle/02.png",
+        "/assets/character/dio/idle/03.png",
+        "/assets/character/dio/idle/04.png",
+        "/assets/character/dio/idle/05.png",
+        "/assets/character/dio/idle/06.png"
+      ],
+      "jump_f": [
+        "/assets/character/dio/jump_f/01.png",
+        "/assets/character/dio/jump_f/02.png",
+        "/assets/character/dio/jump_f/03.png",
+        "/assets/character/dio/jump_f/04.png",
+        "/assets/character/dio/jump_f/05.png",
+        "/assets/character/dio/jump_f/06.png"
+      ],
+      "knockdown": [
+        "/assets/character/dio/knockdown/01.png",
+        "/assets/character/dio/knockdown/02.png",
+        "/assets/character/dio/knockdown/03.png"
+      ],
+      "ko": [
+        "/assets/character/dio/ko/01.png",
+        "/assets/character/dio/ko/02.png",
+        "/assets/character/dio/ko/03.png"
+      ],
+      "pre_jump": [
+        "/assets/character/dio/pre_jump/01.png",
+        "/assets/character/dio/pre_jump/02.png"
+      ],
+      "victory": [
+        "/assets/character/dio/victory/01.png",
+        "/assets/character/dio/victory/02.png",
+        "/assets/character/dio/victory/03.png",
+        "/assets/character/dio/victory/04.png",
+        "/assets/character/dio/victory/05.png",
+        "/assets/character/dio/victory/06.png"
+      ],
+      "wakeup": [
+        "/assets/character/dio/wakeup/01.png",
+        "/assets/character/dio/wakeup/02.png",
+        "/assets/character/dio/wakeup/03.png"
+      ],
+      "walk_b": [
+        "/assets/character/dio/walk_b/01.png",
+        "/assets/character/dio/walk_b/02.png",
+        "/assets/character/dio/walk_b/03.png",
+        "/assets/character/dio/walk_b/04.png",
+        "/assets/character/dio/walk_b/05.png",
+        "/assets/character/dio/walk_b/06.png"
+      ],
+      "walk_f": [
+        "/assets/character/dio/walk_f/01.png",
+        "/assets/character/dio/walk_f/02.png",
+        "/assets/character/dio/walk_f/03.png",
+        "/assets/character/dio/walk_f/04.png",
+        "/assets/character/dio/walk_f/05.png",
+        "/assets/character/dio/walk_f/06.png"
+      ]
+    },
+    "jonathan": {
+      "2H": [
+        "/assets/character/jonathan/2H/01.png",
+        "/assets/character/jonathan/2H/02.png",
+        "/assets/character/jonathan/2H/03.png",
+        "/assets/character/jonathan/2H/04.png",
+        "/assets/character/jonathan/2H/05.png",
+        "/assets/character/jonathan/2H/06.png"
+      ],
+      "5H": [
+        "/assets/character/jonathan/5H/01.png",
+        "/assets/character/jonathan/5H/02.png",
+        "/assets/character/jonathan/5H/03.png",
+        "/assets/character/jonathan/5H/04.png",
+        "/assets/character/jonathan/5H/05.png",
+        "/assets/character/jonathan/5H/06.png"
+      ],
+      "5L": [
+        "/assets/character/jonathan/5L/01.png",
+        "/assets/character/jonathan/5L/02.png",
+        "/assets/character/jonathan/5L/03.png",
+        "/assets/character/jonathan/5L/04.png"
+      ],
+      "5M": [
+        "/assets/character/jonathan/5M/01.png",
+        "/assets/character/jonathan/5M/02.png",
+        "/assets/character/jonathan/5M/03.png",
+        "/assets/character/jonathan/5M/04.png",
+        "/assets/character/jonathan/5M/05.png"
+      ],
+      "block_high": [
+        "/assets/character/jonathan/block_high/01.png",
+        "/assets/character/jonathan/block_high/02.png"
+      ],
+      "block_low": [
+        "/assets/character/jonathan/block_low/01.png",
+        "/assets/character/jonathan/block_low/02.png"
+      ],
+      "crouch": [
+        "/assets/character/jonathan/crouch/01.png",
+        "/assets/character/jonathan/crouch/02.png",
+        "/assets/character/jonathan/crouch/03.png"
+      ],
+      "dash_b": [
+        "/assets/character/jonathan/dash_b/01.png",
+        "/assets/character/jonathan/dash_b/02.png",
+        "/assets/character/jonathan/dash_b/03.png",
+        "/assets/character/jonathan/dash_b/04.png"
+      ],
+      "dash_f": [
+        "/assets/character/jonathan/dash_f/01.png",
+        "/assets/character/jonathan/dash_f/02.png",
+        "/assets/character/jonathan/dash_f/03.png",
+        "/assets/character/jonathan/dash_f/04.png"
+      ],
+      "hitstun": [
+        "/assets/character/jonathan/hitstun/01.png",
+        "/assets/character/jonathan/hitstun/02.png",
+        "/assets/character/jonathan/hitstun/03.png"
+      ],
+      "hitstun_air": [
+        "/assets/character/jonathan/hitstun_air/01.png",
+        "/assets/character/jonathan/hitstun_air/02.png",
+        "/assets/character/jonathan/hitstun_air/03.png"
+      ],
+      "hitstun_low": [
+        "/assets/character/jonathan/hitstun_low/01.png",
+        "/assets/character/jonathan/hitstun_low/02.png"
+      ],
+      "idle": [
+        "/assets/character/jonathan/idle/01.png",
+        "/assets/character/jonathan/idle/02.png",
+        "/assets/character/jonathan/idle/03.png",
+        "/assets/character/jonathan/idle/04.png",
+        "/assets/character/jonathan/idle/05.png",
+        "/assets/character/jonathan/idle/06.png"
+      ],
+      "jL": [
+        "/assets/character/jonathan/jL/01.png",
+        "/assets/character/jonathan/jL/02.png",
+        "/assets/character/jonathan/jL/03.png",
+        "/assets/character/jonathan/jL/04.png"
+      ],
+      "jump_b": [
+        "/assets/character/jonathan/jump_b/01.png",
+        "/assets/character/jonathan/jump_b/02.png",
+        "/assets/character/jonathan/jump_b/03.png",
+        "/assets/character/jonathan/jump_b/04.png",
+        "/assets/character/jonathan/jump_b/05.png"
+      ],
+      "jump_n": [
+        "/assets/character/jonathan/jump_n/01.png",
+        "/assets/character/jonathan/jump_n/02.png",
+        "/assets/character/jonathan/jump_n/03.png",
+        "/assets/character/jonathan/jump_n/04.png",
+        "/assets/character/jonathan/jump_n/05.png"
+      ],
+      "ko": [
+        "/assets/character/jonathan/ko/01.png",
+        "/assets/character/jonathan/ko/02.png",
+        "/assets/character/jonathan/ko/03.png"
+      ],
+      "pre_jump": [
+        "/assets/character/jonathan/pre_jump/01.png",
+        "/assets/character/jonathan/pre_jump/02.png"
+      ],
+      "S_action": [
+        "/assets/character/jonathan/S_action/01.png",
+        "/assets/character/jonathan/S_action/02.png",
+        "/assets/character/jonathan/S_action/03.png",
+        "/assets/character/jonathan/S_action/04.png",
+        "/assets/character/jonathan/S_action/05.png"
+      ],
+      "wakeup": [
+        "/assets/character/jonathan/wakeup/01.png",
+        "/assets/character/jonathan/wakeup/02.png",
+        "/assets/character/jonathan/wakeup/03.png"
+      ],
+      "walk_b": [
+        "/assets/character/jonathan/walk_b/01.png",
+        "/assets/character/jonathan/walk_b/02.png",
+        "/assets/character/jonathan/walk_b/03.png",
+        "/assets/character/jonathan/walk_b/04.png",
+        "/assets/character/jonathan/walk_b/05.png",
+        "/assets/character/jonathan/walk_b/06.png"
+      ],
+      "walk_f": [
+        "/assets/character/jonathan/walk_f/01.png",
+        "/assets/character/jonathan/walk_f/02.png",
+        "/assets/character/jonathan/walk_f/03.png",
+        "/assets/character/jonathan/walk_f/04.png",
+        "/assets/character/jonathan/walk_f/05.png",
+        "/assets/character/jonathan/walk_f/06.png"
+      ]
+    }
+  },
+  "effects": {},
+  "stages": {
+    "joestar_mansion": {
+      "layers": [
+        "/assets/env/joestar_mansion/00_sky.png",
+        "/assets/env/joestar_mansion/01_far.png",
+        "/assets/env/joestar_mansion/02_mid.png",
+        "/assets/env/joestar_mansion/03_floor.png"
+      ],
+      "thumbPath": "/assets/env/joestar_mansion/03_floor.png"
+    },
+    "windknights_lot": {
+      "layers": [
+        "/assets/env/windknights_lot/00_sky.png",
+        "/assets/env/windknights_lot/01_far.png",
+        "/assets/env/windknights_lot/02_mid.png",
+        "/assets/env/windknights_lot/03_floor.png"
+      ],
+      "thumbPath": "/assets/env/windknights_lot/03_floor.png"
+    }
+  },
+  "ui": {
+    "portraits": {
+      "dio_cutin": "/assets/ui/portraits/dio_cutin.png",
+      "dio_hud": "/assets/ui/portraits/dio_hud.png",
+      "dio_select": "/assets/ui/portraits/dio_select.png",
+      "jonathan_cutin": "/assets/ui/portraits/jonathan_cutin.png",
+      "jonathan_hud": "/assets/ui/portraits/jonathan_hud.png",
+      "jonathan_select": "/assets/ui/portraits/jonathan_select.png"
+    },
+    "icons": {
+      "btn_h": "/assets/ui/icons/btn_h.svg",
+      "btn_l": "/assets/ui/icons/btn_l.svg",
+      "btn_m": "/assets/ui/icons/btn_m.svg",
+      "btn_s": "/assets/ui/icons/btn_s.svg",
+      "dir_1": "/assets/ui/icons/dir_1.svg",
+      "dir_2": "/assets/ui/icons/dir_2.svg",
+      "dir_3": "/assets/ui/icons/dir_3.svg",
+      "dir_4": "/assets/ui/icons/dir_4.svg",
+      "dir_5": "/assets/ui/icons/dir_5.svg",
+      "dir_6": "/assets/ui/icons/dir_6.svg",
+      "dir_7": "/assets/ui/icons/dir_7.svg",
+      "dir_8": "/assets/ui/icons/dir_8.svg",
+      "dir_9": "/assets/ui/icons/dir_9.svg",
+      "guard_broken": "/assets/ui/icons/guard_broken.svg",
+      "guard_shield": "/assets/ui/icons/guard_shield.svg",
+      "round_empty": "/assets/ui/icons/round_empty.svg",
+      "round_win": "/assets/ui/icons/round_win.svg",
+      "stand_lock": "/assets/ui/icons/stand_lock.svg",
+      "style_blood": "/assets/ui/icons/style_blood.svg",
+      "style_hamon": "/assets/ui/icons/style_hamon.svg",
+      "style_stand": "/assets/ui/icons/style_stand.svg",
+      "timer_freeze": "/assets/ui/icons/timer_freeze.svg"
+    },
+    "manga": {
+      "dododo": "/assets/ui/manga/dododo.svg",
+      "gogogo": "/assets/ui/manga/gogogo.svg",
+      "ko": "/assets/ui/manga/ko.svg",
+      "retired": "/assets/ui/manga/retired.svg"
+    },
+    "stages": {}
+  },
+  "audio": {
+    "bgm": {
+      "bgm_boss_dio": "/sounds/background/bgm_boss_dio.ogg",
+      "bgm_char_select": "/sounds/background/bgm_char_select.ogg",
+      "bgm_joestar_mansion": "/sounds/background/bgm_joestar_mansion.ogg",
+      "bgm_menu": "/sounds/background/bgm_menu.ogg",
+      "bgm_victory": "/sounds/background/bgm_victory.ogg",
+      "bgm_windknights_lot": "/sounds/background/bgm_windknights_lot.ogg"
+    },
+    "sfx": {
+      "beam_pierce": "/sounds/sfx/combat/beam_pierce.wav",
+      "block_guard": "/sounds/sfx/combat/block_guard.wav",
+      "blood_drain": "/sounds/sfx/combat/blood_drain.wav",
+      "body_slam": "/sounds/sfx/combat/body_slam.wav",
+      "dash_step": "/sounds/sfx/combat/dash_step.wav",
+      "flame_roar": "/sounds/sfx/combat/flame_roar.wav",
+      "freeze_snap": "/sounds/sfx/combat/freeze_snap.wav",
+      "guard_crush": "/sounds/sfx/combat/guard_crush.wav",
+      "hamon_breathe": "/sounds/sfx/combat/hamon_breathe.wav",
+      "hamon_zap": "/sounds/sfx/combat/hamon_zap.wav",
+      "hit_counter": "/sounds/sfx/combat/hit_counter.wav",
+      "hit_heavy": "/sounds/sfx/combat/hit_heavy.wav",
+      "hit_light": "/sounds/sfx/combat/hit_light.wav",
+      "hit_medium": "/sounds/sfx/combat/hit_medium.wav",
+      "ice_shatter": "/sounds/sfx/combat/ice_shatter.wav",
+      "knife_throw": "/sounds/sfx/combat/knife_throw.wav",
+      "stand_crash": "/sounds/sfx/combat/stand_crash.wav",
+      "stand_summon": "/sounds/sfx/combat/stand_summon.wav",
+      "throw_grab": "/sounds/sfx/combat/throw_grab.wav",
+      "throw_tech": "/sounds/sfx/combat/throw_tech.wav",
+      "whoosh_heavy": "/sounds/sfx/combat/whoosh_heavy.wav",
+      "whoosh_light": "/sounds/sfx/combat/whoosh_light.wav",
+      "whoosh_medium": "/sounds/sfx/combat/whoosh_medium.wav",
+      "zoom_punch_crack": "/sounds/sfx/combat/zoom_punch_crack.wav",
+      "ko_echo": "/sounds/sfx/system/ko_echo.wav",
+      "retired_sting": "/sounds/sfx/system/retired_sting.wav",
+      "super_freeze_boom": "/sounds/sfx/system/super_freeze_boom.wav",
+      "ui_cancel": "/sounds/sfx/system/ui_cancel.wav",
+      "ui_char_lock": "/sounds/sfx/system/ui_char_lock.wav",
+      "ui_confirm": "/sounds/sfx/system/ui_confirm.wav",
+      "ui_drawer_toggle": "/sounds/sfx/system/ui_drawer_toggle.wav",
+      "ui_hover": "/sounds/sfx/system/ui_hover.wav",
+      "ui_mode_toggle": "/sounds/sfx/system/ui_mode_toggle.wav",
+      "ui_stand_unlock": "/sounds/sfx/system/ui_stand_unlock.wav",
+      "ui_super_bar_ready": "/sounds/sfx/system/ui_super_bar_ready.wav",
+      "ui_training_reset": "/sounds/sfx/system/ui_training_reset.wav",
+      "ui_vs_slam": "/sounds/sfx/system/ui_vs_slam.wav",
+      "dio/battle_cry": "/sounds/sfx/voice/dio/battle_cry.ogg",
+      "dio/grunt_heavy": "/sounds/sfx/voice/dio/grunt_heavy.ogg",
+      "dio/grunt_light": "/sounds/sfx/voice/dio/grunt_light.ogg",
+      "dio/grunt_medium": "/sounds/sfx/voice/dio/grunt_medium.ogg",
+      "dio/hurt_heavy": "/sounds/sfx/voice/dio/hurt_heavy.ogg",
+      "dio/hurt_light": "/sounds/sfx/voice/dio/hurt_light.ogg",
+      "dio/kono_dio_da": "/sounds/sfx/voice/dio/kono_dio_da.ogg",
+      "dio/space_ripper": "/sounds/sfx/voice/dio/space_ripper.ogg",
+      "dio/stone_mask_blood_feast": "/sounds/sfx/voice/dio/stone_mask_blood_feast.ogg",
+      "dio/super_1": "/sounds/sfx/voice/dio/super_1.ogg",
+      "dio/win_quote_01": "/sounds/sfx/voice/dio/win_quote_01.ogg",
+      "dio/win_quote_02": "/sounds/sfx/voice/dio/win_quote_02.ogg",
+      "dio/wryyy": "/sounds/sfx/voice/dio/wryyy.ogg",
+      "jonathan/grunt_heavy": "/sounds/sfx/voice/jonathan/grunt_heavy.ogg",
+      "jonathan/grunt_light": "/sounds/sfx/voice/jonathan/grunt_light.ogg",
+      "jonathan/grunt_medium": "/sounds/sfx/voice/jonathan/grunt_medium.ogg",
+      "jonathan/hurt_heavy": "/sounds/sfx/voice/jonathan/hurt_heavy.ogg",
+      "jonathan/hurt_light": "/sounds/sfx/voice/jonathan/hurt_light.ogg",
+      "jonathan/luck_pluck_final_overdrive": "/sounds/sfx/voice/jonathan/luck_pluck_final_overdrive.ogg",
+      "jonathan/scarlet_overdrive": "/sounds/sfx/voice/jonathan/scarlet_overdrive.ogg",
+      "jonathan/sunlight_yellow_overdrive": "/sounds/sfx/voice/jonathan/sunlight_yellow_overdrive.ogg",
+      "jonathan/win_quote_01": "/sounds/sfx/voice/jonathan/win_quote_01.ogg",
+      "jonathan/win_quote_02": "/sounds/sfx/voice/jonathan/win_quote_02.ogg",
+      "jonathan/zoom_punch": "/sounds/sfx/voice/jonathan/zoom_punch.ogg"
+    }
+  },
+  "warnings": []
+}
