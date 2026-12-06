@@ -41,6 +41,7 @@ export function MainMenuScreen({ onSelectMode, onPlaySfx, muted, volume, onMuted
         {menu.map(([label, action, badge]) => <button key={label} type="button" disabled={!action} onMouseEnter={() => action && onPlaySfx('ui_hover')} onFocus={() => action && onPlaySfx('ui_hover')} onClick={() => activate(action)} className="flex min-h-11 items-center justify-between -skew-x-6 border-[3px] border-[#0D0A14] bg-[#FFF8E7] px-4 text-left font-black text-[#0D0A14] shadow-[4px_4px_0px_#0D0A14] transition-transform enabled:hover:translate-x-2 disabled:opacity-65"><span>{label}</span>{badge && <span className="ml-2 bg-[#E53935] px-2 py-0.5 text-[10px] text-white">{badge}</span>}</button>)}
       </nav>
     </div>
+    <p className="pointer-events-none absolute bottom-3 left-3 z-20 border-2 border-[#0D0A14] bg-[#1E1B2E]/90 px-2.5 py-1 text-[11px] font-bold tracking-wide text-[#FFF8E7] shadow-[3px_3px_0px_#0D0A14]">Music: PeriTune (CC BY 4.0)</p>
     <button type="button" onClick={onVfxSandbox} className="absolute bottom-3 right-3 z-20 border-2 border-[#0D0A14] bg-[#00E5FF] px-2 py-1 text-[10px] font-black text-[#0D0A14]">DEV: VFX SANDBOX</button>
     {panel && <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#0D0A14]/80 p-4" role="dialog" aria-modal="true" aria-label={panel}>
       <div className="w-full max-w-lg border-[3px] border-[#0D0A14] bg-[#FFF8E7] p-6 text-[#0D0A14] shadow-[8px_8px_0px_#FFD600]">
@@ -49,6 +50,7 @@ export function MainMenuScreen({ onSelectMode, onPlaySfx, muted, volume, onMuted
           <label className="flex items-center justify-between font-bold">Mute <input type="checkbox" checked={muted} onChange={e => onMutedChange(e.target.checked)} /></label>
           <label className="font-bold">Volume <input className="w-full accent-[#5E17EB]" type="range" min="0" max="100" value={volume} onChange={e => onVolumeChange(Number(e.target.value))} /><span className="tabular-nums">{volume}%</span></label>
           <div className="border-t-2 border-[#0D0A14] pt-3 text-sm"><b>P1</b> W A S D · U I O J · Space · K<br /><b>P2</b> Arrows · Num1/2/3/0 · NumEnter · NumDecimal</div>
+          <div className="border-t-2 border-[#0D0A14] pt-2 text-xs font-bold text-[#5E17EB]">Music: PeriTune (CC BY 4.0)</div>
         </div>}
       </div>
     </div>}

@@ -21,6 +21,7 @@ export interface SimpleMoveSpec {
   strength: AttackStrength;
   motion?: MotionCommand;
   button?: 'L' | 'M' | 'H' | 'S' | 'L+M';
+  simpleShortcut?: string;
   airborneOnly?: boolean;
   startup: number;
   active: number;
@@ -115,6 +116,7 @@ export function buildMove(spec: SimpleMoveSpec): MoveData {
     strength: spec.strength,
     motion: spec.motion,
     button: spec.button,
+    simpleShortcut: spec.simpleShortcut,
     airborneOnly: spec.airborneOnly,
     startup: spec.startup,
     active: spec.active,

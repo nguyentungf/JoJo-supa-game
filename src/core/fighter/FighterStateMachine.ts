@@ -103,23 +103,33 @@ export class FighterStateMachine {
     const isCrouchingInput = numpad === 1 || numpad === 2 || numpad === 3;
     const isForwardInput = numpad === 6 || numpad === 3;
 
-    // 1. Supers (236236 / 214214)
+    // 1. Supers (Classic: 236236 / 214214; Simple: SP + M/L for Lv1, SP + H for Lv3)
     if (!isAirborne) {
+      const simpleSuper3Pressed =
+        (latest.simpleSpecialPressed && latest.held.H) ||
+        (Boolean(latest.simpleSpecialHeld) && latest.justPressed.H);
       const super3 = this.resolveMove(fighter, 'super_3');
       if (
         super3 &&
         fighter.superGauge >= super3.superCost &&
-        latest.justPressed.H &&
-        MotionParser.hasMotion(frames, super3.motion ?? '214214')
+        (simpleSuper3Pressed ||
+          (latest.justPressed.H &&
+            MotionParser.hasMotion(frames, super3.motion ?? '214214')))
       ) {
         return super3;
       }
+
+      const simpleSuper1Pressed =
+        (latest.simpleSpecialPressed && (latest.held.M || latest.held.L)) ||
+        (Boolean(latest.simpleSpecialHeld) &&
+          (latest.justPressed.M || latest.justPressed.L));
       const super1 = this.resolveMove(fighter, 'super_1');
       if (
         super1 &&
         fighter.superGauge >= super1.superCost &&
-        (latest.justPressed.M || latest.justPressed.L) &&
-        MotionParser.hasMotion(frames, super1.motion ?? '236236')
+        (simpleSuper1Pressed ||
+          ((latest.justPressed.M || latest.justPressed.L) &&
+            MotionParser.hasMotion(frames, super1.motion ?? '236236')))
       ) {
         return super1;
       }

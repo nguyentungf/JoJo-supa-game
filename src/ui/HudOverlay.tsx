@@ -3,7 +3,7 @@ import type { FighterHudSnapshot, HudPopupType, MatchHudSnapshot } from '../core
 import { iconPath, mangaPath, portraitPath } from './assetPaths';
 
 export type HudSubscription = (listener: (hud: MatchHudSnapshot) => void) => () => void;
-interface Props { hud: MatchHudSnapshot; subscribeHud?: HudSubscription }
+interface Props { hud: MatchHudSnapshot; subscribeHud?: HudSubscription; onTopHudHeightChange?: (height: number) => void }
 const popups: Record<HudPopupType, string> = { FIRST_ATTACK: 'FIRST ATTACK!', COUNTER_HIT: 'COUNTER HIT!', GUARD_CRUSH: 'GUARD CRUSH!', STAND_CRASH: 'STAND CRASH!', PARRY: 'PARRY!', THROW_TECH: 'THROW TECH!', CHIP_KO: 'CHIP K.O.!' };
 const popupColors: Record<HudPopupType, string> = {
   FIRST_ATTACK: 'bg-[#FFD600] text-[#0D0A14] shadow-[3px_3px_0px_#5E17EB]',
@@ -37,18 +37,31 @@ const Fighter = memo(function Fighter({ initial, side, subscribe }: { initial: F
     {initial.isStandLocked && <div className="mt-1 flex items-center gap-2 bg-[#EF4444] px-1 text-[10px] font-black animate-pulse">STAND LOCK <span ref={lockText} className="tabular-nums" />{smallMeter(lock, '#CBD5E1')}</div>}
     <div className="mt-1 flex gap-1">{[0, 1].map(i => <img key={i} src={iconPath(i < initial.roundsWon ? 'round_win' : 'round_empty')} alt={i < initial.roundsWon ? 'Round won' : 'Round empty'} className="size-5" />)}</div>
     <div className="mt-1 flex items-center gap-1"><span className="shrink-0 border-2 border-[#0D0A14] bg-[#FFD600] px-1 text-[9px] font-black tabular-nums text-[#0D0A14]">LV.{superBars}</span><div className="relative grid h-4 flex-1 grid-cols-3 gap-0.5 overflow-visible bg-[#1E1B2E]"><div ref={superBar} className={`pointer-events-none absolute inset-0 z-0 ${origin} bg-[#5E17EB]`} />{[1, 2, 3].map(level => <div key={level} className={`relative z-10 border-2 border-[#0D0A14] text-center text-[9px] font-black text-white [text-shadow:1px_1px_0_#0D0A14] ${initial.superGauge >= level * 1000 ? 'ring-2 ring-[#FFD600] shadow-[0_0_0_2px_#5E17EB]' : ''}`}>Lv.{level}</div>)}</div></div>
-    {initial.comboCount >= 2 && <div className="mt-1 w-fit -skew-x-6 border-[3px] border-[#0D0A14] bg-[#FFD600] px-2 text-[#0D0A14] shadow-[3px_3px_0px_#0D0A14]"><b className="tabular-nums">{initial.comboCount} HITS</b><span className="tabular-nums ml-2 text-[10px]">{initial.comboDamage} DMG · {initial.comboScalingPct}%</span></div>}
-    {initial.activePopup && <div className={`mt-1 w-fit -rotate-3 border-[3px] border-[#0D0A14] px-2 text-sm font-black ${popupColors[initial.activePopup.type]}`}>{popups[initial.activePopup.type]}</div>}
+    <div className="mt-1 flex min-h-7 flex-wrap items-center gap-2">
+      {initial.comboCount >= 2 && <div className="w-fit -skew-x-6 border-[3px] border-[#0D0A14] bg-[#FFD600] px-2 text-[#0D0A14] shadow-[3px_3px_0px_#0D0A14]"><b className="tabular-nums">{initial.comboCount} HITS</b><span className="tabular-nums ml-2 text-[10px]">{initial.comboDamage} DMG · {initial.comboScalingPct}%</span></div>}
+      {initial.activePopup && <div className={`w-fit -rotate-3 border-[3px] border-[#0D0A14] px-2 text-sm font-black ${popupColors[initial.activePopup.type]}`}>{popups[initial.activePopup.type]}</div>}
+    </div>
   </section>;
 });
 
 function signature(h: MatchHudSnapshot) { return [h.roundNumber, h.matchPhase, h.winnerIndex, h.timerSeconds, h.isTimerFrozen, h.cutInEvent?.moveId, h.cutInEvent?.playerIndex, ...[h.p1, h.p2].flatMap(f => [f.characterId, f.displayName, f.roundsWon, f.comboCount, f.comboDamage, f.comboScalingPct, f.activePopup?.type, f.isGuardCrushed, f.isStandLocked, f.styleGaugeName, Math.floor(f.superGauge / 1000)])].join('|'); }
 
-export function HudOverlay({ hud, subscribeHud }: Props) {
+export function HudOverlay({ hud, subscribeHud, onTopHudHeightChange }: Props) {
   const [discrete, setDiscrete] = useState(hud);
+  const topHudRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!subscribeHud) setDiscrete(hud); }, [hud, subscribeHud]);
   useEffect(() => subscribeHud?.(next => setDiscrete(prev => signature(prev) === signature(next) ? prev : next)), [subscribeHud]);
-  return <div className="pointer-events-none absolute inset-0 p-2 text-[#FFF8E7] md:p-3"><div className="flex items-start gap-1 md:gap-3"><Fighter initial={discrete.p1} side={1} subscribe={subscribeHud} /><div className="z-10 border-[3px] border-[#0D0A14] bg-[#5E17EB] px-2 text-center shadow-[4px_4px_0px_#0D0A14]"><div className="text-[9px] font-black tabular-nums">ROUND {discrete.roundNumber}</div><div className="flex items-center justify-center gap-1">{discrete.isTimerFrozen && <img src={iconPath('timer_freeze')} alt="Frozen" className="size-5" />}<span className={`text-2xl font-black tabular-nums md:text-4xl ${discrete.isTimerFrozen ? 'text-[#00E5FF] animate-pulse' : 'text-[#FFD600]'}`}>{String(discrete.timerSeconds).padStart(2, '0')}</span></div></div><Fighter initial={discrete.p2} side={2} subscribe={subscribeHud} /></div>
+  useEffect(() => {
+    const el = topHudRef.current;
+    if (!el || !onTopHudHeightChange) return;
+    const report = () => onTopHudHeightChange(el.offsetTop + el.offsetHeight);
+    report();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(report);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [onTopHudHeightChange]);
+  return <div className="pointer-events-none absolute inset-0 p-2 text-[#FFF8E7] md:p-3"><div ref={topHudRef} className="flex items-start gap-1 md:gap-3"><Fighter initial={discrete.p1} side={1} subscribe={subscribeHud} /><div className="z-10 border-[3px] border-[#0D0A14] bg-[#5E17EB] px-2 text-center shadow-[4px_4px_0px_#0D0A14]"><div className="text-[9px] font-black tabular-nums">ROUND {discrete.roundNumber}</div><div className="flex items-center justify-center gap-1">{discrete.isTimerFrozen && <img src={iconPath('timer_freeze')} alt="Frozen" className="size-5" />}<span className={`text-2xl font-black tabular-nums md:text-4xl ${discrete.isTimerFrozen ? 'text-[#00E5FF] animate-pulse' : 'text-[#FFD600]'}`}>{String(discrete.timerSeconds).padStart(2, '0')}</span></div></div><Fighter initial={discrete.p2} side={2} subscribe={subscribeHud} /></div>
     {discrete.cutInEvent && <div className="absolute inset-x-0 top-1/3 flex h-1/3 -skew-y-3 items-center overflow-hidden border-y-[5px] border-[#0D0A14] bg-[#FFD600] shadow-[0_6px_0_#0D0A14]"><img src={portraitPath(`${discrete.cutInEvent.characterId}_cutin`)} alt="" className="h-full w-1/3 object-cover" /><img src={mangaPath(discrete.cutInEvent.playerIndex === 1 ? 'gogogo' : 'dododo')} alt="" className="h-full w-24 object-contain" /><b className="text-xl text-[#0D0A14] md:text-4xl">{discrete.cutInEvent.moveName}</b></div>}
     {['KO_FREEZE', 'ROUND_OVER', 'MATCH_OVER'].includes(discrete.matchPhase) && <img src={mangaPath(discrete.matchPhase === 'MATCH_OVER' ? 'retired' : 'ko')} alt={discrete.matchPhase === 'MATCH_OVER' ? 'Retired' : 'K.O.'} className="absolute left-1/2 top-1/2 w-2/3 max-w-lg -translate-x-1/2 -translate-y-1/2" />}
   </div>;

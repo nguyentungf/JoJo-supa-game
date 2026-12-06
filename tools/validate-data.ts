@@ -55,6 +55,10 @@ function validateMove(
     errors.push(`[${charId}/${move.id}] allowWhiffCancel MUST be false`);
   }
 
+  if (!move.simpleShortcut || move.simpleShortcut.trim().length === 0) {
+    errors.push(`[${charId}/${move.id}] Missing simpleShortcut for SIMPLE mode Move List`);
+  }
+
   if (move.superVoiceCueId !== undefined && manifestSfxKeys && !manifestSfxKeys.has(move.superVoiceCueId)) {
     errors.push(
       `[${charId}/${move.id}] Missing audio key in asset-manifest (superVoiceCueId): "${move.superVoiceCueId}"`

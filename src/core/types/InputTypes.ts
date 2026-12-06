@@ -33,6 +33,7 @@ export interface BufferedInputFrame {
   justReleased: Record<ActionButton, boolean>;
   throwMacroPressed: boolean;
   simpleSpecialPressed: boolean;
+  simpleSpecialHeld?: boolean;
 }
 
 export function createEmptyRawInput(): RawPlayerInput {

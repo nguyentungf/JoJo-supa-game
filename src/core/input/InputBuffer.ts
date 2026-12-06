@@ -69,8 +69,9 @@ export class InputBuffer {
     const throwMacroPressed = Boolean(
       raw.buttons.throwMacro && !this.prevRaw.buttons.throwMacro
     );
+    const simpleSpecialHeld = Boolean(raw.buttons.simpleSpecial);
     const simpleSpecialPressed = Boolean(
-      raw.buttons.simpleSpecial && !this.prevRaw.buttons.simpleSpecial
+      simpleSpecialHeld && !this.prevRaw.buttons.simpleSpecial
     );
 
     const entry: BufferedInputFrame = {
@@ -81,6 +82,7 @@ export class InputBuffer {
       justReleased,
       throwMacroPressed,
       simpleSpecialPressed,
+      simpleSpecialHeld,
     };
 
     this.frames.push(entry);
